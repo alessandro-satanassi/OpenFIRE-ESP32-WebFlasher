@@ -286,6 +286,36 @@
             opacity: 0.8;
             filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.25));
         }
+        .placeholder-content .device-preview-svg {
+            max-height: 55%;
+            height: 115px;
+            color: var(--accent);
+            opacity: 0.95;
+            filter: drop-shadow(0px 3px 6px rgba(0,0,0,0.18));
+        }
+        .device-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            z-index: 2;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: color-mix(in srgb, var(--surface) 76%, transparent);
+            border: 1.5px solid var(--border-strong);
+            color: var(--accent);
+            box-shadow: var(--shadow);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .device-badge svg {
+            width: 38px;
+            height: 38px;
+            opacity: 1;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+        }
 
         .info-box {
             padding: 15px; font-size: 14px; line-height: 1.5; border-radius: 6px;
@@ -420,9 +450,6 @@
                 <label for="deviceType" data-i18n="deviceLabel">1. Choose Device:</label>
                 <select id="deviceType" disabled>
                     <option value="" data-i18n="selectDevice">-- Select --</option>
-                    <option value="LIGHTGUN">Lightgun</option>
-                    <option value="DONGLE">Dongle</option>
-                    <option value="PEDAL">Pedal</option>
                 </select>
             </div>
 
@@ -436,7 +463,7 @@
             <div class="board-preview-container" id="boardPreviewBox">
                 
                 <div id="boardPlaceholder" class="placeholder-content">
-                    <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+                    <svg id="defaultChipIcon" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <linearGradient id="coreGlow" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stop-color="#2a2a2a" />
@@ -486,10 +513,12 @@
                         <rect x="81" y="122" width="4" height="8" fill="#111" stroke="#444" stroke-width="1"/>
                         <polygon points="26,42 32,42 26,48" fill="#d32f2f"/>
                     </svg>
+                    <span id="devicePlaceholderIcon" style="display: none;"></span>
                     <span data-i18n="boardPlaceholder">-- Select a board --</span>
                 </div>
 
-                <img id="boardImage" src="" alt="Board Scheme" onerror="this.style.display='none'; document.getElementById('boardPlaceholder').style.display='flex';">
+                <div id="deviceBadge" class="device-badge" aria-hidden="true"></div>
+                <img id="boardImage" src="" alt="Board Scheme" onerror="this.style.display='none'; document.getElementById('deviceBadge').style.display='none'; document.getElementById('boardPlaceholder').style.display='flex';">
             </div>
         </div>
     </div>
@@ -527,6 +556,7 @@
             deviceLabel: "1. Choose Device:",
             selectDevice: "-- Select --",
             boardLabel: "2. Choose your Board (ESP32-S3):",
+            boardLabelC5: "2. Choose your Board (ESP32-C5):",
             selectBoard: "-- Select Board --",
             noFirmware: "(No firmware available in this release)",
             fsLabel: "3. Installation Type (Lightgun):",
@@ -597,6 +627,7 @@
             deviceLabel: "1. Scegli il Dispositivo:",
             selectDevice: "-- Seleziona --",
             boardLabel: "2. Scegli la tua Scheda (ESP32-S3):",
+            boardLabelC5: "2. Scegli la tua Scheda (ESP32-C5):",
             selectBoard: "-- Seleziona Scheda --",
             noFirmware: "(Nessun firmware disponibile in questa release)",
             fsLabel: "3. Tipo di Installazione (Lightgun):",
@@ -842,8 +873,44 @@
             { id: "WAVESHARE_ESP32_S3_PICO", name: "Waveshare PICO", img: "esp32-s3-pico.svg" },
             { id: "WAVESHARE_ESP32_S3_ZERO_N8R8", name: "Waveshare ZERO (N8R8)", img: "esp32-s3-zero.svg" },
             { id: "WAVESHARE_ESP32_S3_ZERO_N4R2", name: "Waveshare ZERO (N4R2)", img: "esp32-s3-zero.svg" }
+        ],
+        SCOPE: [
+            { id: "WAVESHARE_ESP32_C5_ZERO_N4", name: "Waveshare ESP32-C5 ZERO (N4)", img: "esp32-c5-zero.svg" }
+        ],
+        SCOPE_DONGLE: [
+            { id: "WAVESHARE_ESP32_C5_ZERO_N4", name: "Waveshare ESP32-C5 ZERO (N4)", img: "esp32-c5-zero.svg" }
         ]
     };
+    const devices = [
+        { id: "LIGHTGUN", name: "Lightgun" },
+        { id: "DONGLE", name: "Dongle" },
+        { id: "PEDAL", name: "Pedal" },
+        { id: "SCOPE", name: "Scope" },
+        { id: "SCOPE_DONGLE", name: "Scope Dongle" }
+    ];
+    const deviceIcons = {
+        LIGHTGUN: {
+            large: `<svg class="device-preview-svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 44h68l8 8v10H64l-8 34H38l6-34H24l-6-6V44z" fill="var(--surface)"/><path d="M86 44l4-6h6v6"/><path d="M52 62c0 8 4 12 10 12h4"/><path d="M58 62l-2 7"/><circle cx="99" cy="52" r="4" fill="currentColor" stroke="none"/><path d="M106 46c3 3 3 9 0 12" stroke-width="2.5" opacity="0.7"/></svg>`,
+            badge: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h13l2 2v2h-6l-2 7H6l1.5-7H4.5L3 10.5V8z"/><circle cx="20.5" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>`
+        },
+        DONGLE: {
+            large: `<svg class="device-preview-svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="42" width="38" height="58" rx="6" fill="var(--surface)"/><rect x="42" y="22" width="22" height="20" rx="2"/><path d="M49 29v5M57 29v5"/><rect x="42" y="54" width="22" height="30" rx="2" stroke-width="2.2" opacity="0.8"/><path d="M80 56c5 4 5 14 0 18" stroke-width="2.8"/><path d="M88 49c9 8 9 24 0 32" stroke-width="2.6" opacity="0.65"/></svg>`,
+            badge: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="9" height="12" rx="2"/><path d="M6.5 4h4v4h-4z"/><path d="M16 11c1.6 1.5 1.6 4.5 0 6M19 8.5c2.8 2.8 2.8 8.2 0 11"/></svg>`
+        },
+        PEDAL: {
+            large: `<svg class="device-preview-svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 88h80v8H20z" fill="var(--surface)"/><path d="M26 88L84 44l10 10-44 34" fill="var(--surface)"/><circle cx="32" cy="84" r="4" fill="currentColor"/><path d="M68 74v14M76 68v20" stroke-width="2.4" opacity="0.7"/><path d="M48 64l6-4.5M58 56.5l6-4.5" stroke-width="2.5"/></svg>`,
+            badge: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5 18l12-10 2.5 2.5L10 18"/><path d="M15 14v4"/></svg>`
+        },
+        SCOPE: {
+            large: `<svg class="device-preview-svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="38" fill="var(--surface)"/><circle cx="60" cy="60" r="28" stroke-width="2" opacity="0.5"/><path d="M60 16v22M60 82v22M16 60h22M82 60h22"/><path d="M48 60h6M66 60h6M60 48v6M60 66v6" stroke-width="2.2"/><circle cx="60" cy="60" r="3.5" fill="currentColor" stroke="none"/></svg>`,
+            badge: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>`
+        },
+        SCOPE_DONGLE: {
+            large: `<svg class="device-preview-svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="42" width="38" height="58" rx="6" fill="var(--surface)"/><rect x="34" y="22" width="22" height="20" rx="2"/><path d="M41 29v5M49 29v5"/><circle cx="45" cy="70" r="11" stroke-width="2.2"/><path d="M45 55v5M45 80v5M30 70h5M55 70h5" stroke-width="2"/><circle cx="45" cy="70" r="2" fill="currentColor" stroke="none"/><path d="M74 56c5 4 5 14 0 18" stroke-width="2.8"/><path d="M83 49c9 8 9 24 0 32" stroke-width="2.6" opacity="0.65"/></svg>`,
+            badge: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="10" height="12" rx="2"/><path d="M7 4h4v4H7z"/><circle cx="9" cy="14" r="2.2"/><path d="M17.5 11c1.6 1.5 1.6 4.5 0 6"/></svg>`
+        }
+    };
+    const requiredDevices = ['LIGHTGUN', 'DONGLE', 'PEDAL'];
 
     async function init() {
         const urlParams = new URLSearchParams(window.location.search);
@@ -908,9 +975,13 @@
                             !manifest.files.every(file => typeof file === 'string' &&
                                 /^[A-Za-z0-9][A-Za-z0-9._-]*\.bin$/.test(file)) ||
                             !manifest.supported_boards ||
-                            !Object.keys(boards).every(device =>
+                            !requiredDevices.every(device =>
                                 Array.isArray(manifest.supported_boards[device]) &&
-                                manifest.supported_boards[device].every(board => typeof board === 'string')))
+                                manifest.supported_boards[device].every(board => typeof board === 'string')) ||
+                            !Object.keys(boards).every(device =>
+                                manifest.supported_boards[device] === undefined ||
+                                (Array.isArray(manifest.supported_boards[device]) &&
+                                 manifest.supported_boards[device].every(board => typeof board === 'string'))))
                             throw new Error('Invalid firmware manifest');
                         r.manifest = manifest;
                         r.isLocallyAvailable = true;
@@ -990,11 +1061,35 @@
     function updateActiveReleaseData() {
         const selectedRelease = allReleases.find(r => r.tag_name === targetTag);
         const devSelect = document.getElementById('deviceType');
+        const previousDev = devSelect ? devSelect.value : "";
+
+        if (devSelect) {
+            devSelect.innerHTML = `<option value="" data-i18n="selectDevice">${t('selectDevice')}</option>`;
+        }
 
         if (selectedRelease && selectedRelease.manifest) {
             activeManifest = selectedRelease.manifest;
-            // Se la cartella è valida, sblocca il menu dispositivi
-            if (devSelect) devSelect.disabled = false; 
+            if (devSelect) {
+                const supported = activeManifest.supported_boards || {};
+                devices.forEach(d => {
+                    const manifestBoards = supported[d.id];
+                    if (Array.isArray(manifestBoards) && boards[d.id] &&
+                        boards[d.id].some(b => manifestBoards.includes(b.id))) {
+                        const opt = document.createElement('option');
+                        opt.value = d.id;
+                        opt.innerText = d.name;
+                        devSelect.appendChild(opt);
+                    }
+                });
+                devSelect.disabled = false;
+
+                if (previousDev && Array.from(devSelect.options).some(o => o.value === previousDev)) {
+                    devSelect.value = previousDev;
+                } else if (previousDev !== "") {
+                    devSelect.value = "";
+                    devSelect.dispatchEvent(new Event('change'));
+                }
+            }
         } else {
             activeManifest = null;
             // Se la cartella è vuota (niente manifest), chiudi tutto
@@ -1027,6 +1122,31 @@
         const flashBtn = document.getElementById('flashBtn');
         const boardImage = document.getElementById('boardImage');
         const boardPlaceholder = document.getElementById('boardPlaceholder'); // NUOVO RIFERIMENTO
+        const defaultChipIcon = document.getElementById('defaultChipIcon');
+        const devicePlaceholderIcon = document.getElementById('devicePlaceholderIcon');
+        const deviceBadge = document.getElementById('deviceBadge');
+
+        function updateDeviceVisuals(dev, showingBoard) {
+            const icon = dev && deviceIcons[dev];
+            if (showingBoard && icon) {
+                deviceBadge.innerHTML = icon.badge;
+                const devEntry = devices.find(d => d.id === dev);
+                deviceBadge.title = devEntry ? devEntry.name : dev;
+                deviceBadge.style.display = 'flex';
+            } else {
+                deviceBadge.style.display = 'none';
+                deviceBadge.innerHTML = '';
+            }
+            if (icon) {
+                defaultChipIcon.style.display = 'none';
+                devicePlaceholderIcon.innerHTML = icon.large;
+                devicePlaceholderIcon.style.display = 'contents';
+            } else {
+                devicePlaceholderIcon.style.display = 'none';
+                devicePlaceholderIcon.innerHTML = '';
+                defaultChipIcon.style.display = 'block';
+            }
+        }
 
         vSelect.addEventListener('change', (e) => {
             targetTag = vSelect.options[vSelect.selectedIndex].value;
@@ -1058,10 +1178,18 @@
             boardGroup.style.visibility = dev ? 'visible' : 'hidden';
             fsGroup.style.display = (dev === 'LIGHTGUN') ? 'block' : 'none';
 
+            const boardLabelEl = boardGroup.querySelector('label[for="boardType"]');
+            if (boardLabelEl) {
+                const labelKey = (dev === 'SCOPE' || dev === 'SCOPE_DONGLE') ? 'boardLabelC5' : 'boardLabel';
+                boardLabelEl.setAttribute('data-i18n', labelKey);
+                boardLabelEl.innerHTML = t(labelKey);
+            }
+
             
             // Invece di nascondere il box, ripristiniamo il placeholder
             boardImage.style.display = 'none';
             boardPlaceholder.style.display = 'flex';
+            updateDeviceVisuals(dev, false);
             
             flashBtn.disabled = true;
 
@@ -1107,13 +1235,16 @@
                     boardImage.src = `firmware/${targetTag}/board_pics/${boardObj.img}`;
                     boardImage.style.display = 'block';
                     boardPlaceholder.style.display = 'none';
+                    updateDeviceVisuals(currentDev, true);
                 } else {
                     boardImage.style.display = 'none';
                     boardPlaceholder.style.display = 'flex';
+                    updateDeviceVisuals(currentDev, false);
                 }
             } else {
                 boardImage.style.display = 'none';
                 boardPlaceholder.style.display = 'flex';
+                updateDeviceVisuals(currentDev, false);
             }
             checkReady();
         });
