@@ -1402,7 +1402,7 @@
                 progressText.innerText = t('loadingDrivers');
                 logMsg(t('loadingDrivers'));
                 try {
-                    const esptoolModule = await import("./js/bundle.js?v=0.6.0"); // https://github.com/espressif/esptool-js/releases
+                    const esptoolModule = await import("./js/bundle.js?v=0.7.1"); // https://github.com/espressif/esptool-js/releases
                     window.ESPLoader = esptoolModule.ESPLoader;
                     window.Transport = esptoolModule.Transport;
                 } catch (importErr) {
