@@ -2,7 +2,7 @@
 
 ## English — Installing 7.0.0
 
-Open the **[Web Flasher](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=en)** in Chrome or Edge on a computer. Choose the version, **Lightgun / Dongle / Pedal**, and the exact board including its flash/PSRAM variant. Connect that device's own USB data port, authorize it, and follow the installation steps.
+Open the **[Web Flasher](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=en)** in Chrome or Edge on a computer. Choose the version, the device (**Lightgun / Dongle / Pedal**, plus **Scope / Scope Dongle** in releases that include them), and the exact board including its flash/PSRAM variant. Connect that device's own USB data port, authorize it, and follow the installation steps.
 
 The lightgun has **one image per board**, supporting DFRobot/Wii and PAJ7025R2/R3. Choose the camera later in the configuration WebApp. **Base Update** preserves stored settings; **Clean Install** erases the whole flash, including all settings and calibration, then writes the same image. A clean installation is recommended when moving from 6.2.1: note the old settings first and recalibrate afterwards.
 
@@ -12,7 +12,7 @@ After installation open the **[Configuration WebApp](https://alessandro-satanass
 
 ## Italiano — Installazione della 7.0.0
 
-Apri il **[Web Flasher](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=it)** con Chrome o Edge su computer. Scegli la versione, **Lightgun / Dongle / Pedal** e la scheda esatta, inclusa la variante flash/PSRAM. Collega la porta USB dati del dispositivo stesso, autorizzala e segui la procedura.
+Apri il **[Web Flasher](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=it)** con Chrome o Edge su computer. Scegli la versione, il dispositivo (**Lightgun / Dongle / Pedal**, più **Scope / Scope Dongle** nelle release che li includono) e la scheda esatta, inclusa la variante flash/PSRAM. Collega la porta USB dati del dispositivo stesso, autorizzala e segui la procedura.
 
 La lightgun ha **una sola immagine per scheda**, che supporta DFRobot/Wii e PAJ7025R2/R3. La telecamera si sceglie successivamente nella WebApp di configurazione. **Aggiornamento Base** conserva le impostazioni; **Installazione Pulita** cancella l'intera flash, comprese tutte le impostazioni e calibrazioni, poi scrive la stessa immagine. Passando dalla 6.2.1 è consigliata l'installazione pulita: annota prima i valori precedenti e ricalibra dopo l'aggiornamento.
 
@@ -85,20 +85,21 @@ Previews load from `firmware/<tag_name>/board_pics/`, never from the firmware
 repository or an external image service. A missing picture shows the existing
 placeholder; it does not prevent firmware installation.
 
-The workflow takes **only the five preview SVGs used by the page** from
+The workflow takes **only the six preview SVGs used by the page** from
 `docs/board_scheme/` in the exact firmware commit being built. It reuses
 `lightgun/scripts/build_board_pics.py` to remove editor metadata and optimize
 embedded raster pictures (WebP quality 85, maximum raster side 1024 pixels).
 Vector content stays vector. The WebApp source files and caches are not changed.
 
-These five shared files cover all 5 Lightgun, 7 Dongle and 5 Pedal entries in
-`index.html`:
+These six shared files cover all 5 Lightgun, 7 Dongle, 5 Pedal, 1 Scope and
+1 Scope Dongle entries in `index.html`:
 
 - `ESP32S3-Devkit-C.svg`
 - `esp32-s3-pico.svg`
 - `esp32-s3-zero.svg`
 - `LILYGO-T-Dongle-S3-ESP32-S3.svg`
 - `esp32-s3-pocket-dongle-s3.svg`
+- `esp32-c5-zero.svg`
 
 Other diagrams in the source directory are not processed or copied. When adding
 a board that needs a new image, update the page's `img` field and the workflow's
@@ -124,5 +125,5 @@ under this filename, since a base update would then overwrite stored settings.
 - Base update: write the image without erasing the whole flash.
 - Clean install: erase the whole flash first, then write the same image.
 
-Dongle and Pedal keep their existing behavior. The esptool-js library and the
-firmware installation logic are unchanged.
+Dongle, Pedal, Scope and Scope Dongle keep their existing single-mode behavior.
+The esptool-js library and the firmware installation logic are unchanged.
