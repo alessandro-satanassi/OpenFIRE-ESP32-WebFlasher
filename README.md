@@ -85,14 +85,14 @@ Previews load from `firmware/<tag_name>/board_pics/`, never from the firmware
 repository or an external image service. A missing picture shows the existing
 placeholder; it does not prevent firmware installation.
 
-The workflow takes **only the six preview SVGs used by the page** from
+The workflow takes **only the seven preview SVGs used by the page** from
 `docs/board_scheme/` in the exact firmware commit being built. It reuses
 `lightgun/scripts/build_board_pics.py` to remove editor metadata and optimize
 embedded raster pictures (WebP quality 85, maximum raster side 1024 pixels).
 Vector content stays vector. The WebApp source files and caches are not changed.
 
-These six shared files cover all 5 Lightgun, 7 Dongle, 5 Pedal, 1 Scope and
-1 Scope Dongle entries in `index.html`:
+These seven shared files cover all 5 Lightgun, 7 Dongle, 5 Pedal, 1 Scope and
+2 Scope Dongle entries in `index.html`:
 
 - `ESP32S3-Devkit-C.svg`
 - `esp32-s3-pico.svg`
@@ -100,6 +100,7 @@ These six shared files cover all 5 Lightgun, 7 Dongle, 5 Pedal, 1 Scope and
 - `LILYGO-T-Dongle-S3-ESP32-S3.svg`
 - `esp32-s3-pocket-dongle-s3.svg`
 - `esp32-c5-zero.svg`
+- `LILYGO-T-Dongle-C5.svg`
 
 Other diagrams in the source directory are not processed or copied. When adding
 a board that needs a new image, update the page's `img` field and the workflow's
