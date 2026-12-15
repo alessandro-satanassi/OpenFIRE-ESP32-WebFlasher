@@ -2,7 +2,7 @@
 
 ## English — Installing
 
-Open the **[Web Flasher](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=en)** in Chrome or Edge on a computer. Choose the version, the device (**Lightgun / Dongle / Pedal**, plus **Scope / Scope Dongle** in releases that include them), and the exact board including its flash/PSRAM variant. Connect that device's own USB data port, authorize it, and follow the installation steps.
+Open the **[Web Flasher](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=en)** in Chrome or Edge on a computer. Choose the version, the device (**Lightgun / Dongle / Pedal**, plus **Scope / Scope Dongle** in releases that include them), and the exact board including its flash/PSRAM variant. Connect that device's own USB data port, authorize it, and follow the installation steps. If the OpenFIRE Scope Daemon is running on the computer, first choose **Suspend (release the ports)** in the menu of its icon.
 
 The lightgun has **one image per board**, supporting DFRobot/Wii and PAJ7025R2/R3. Choose the camera later in the configuration WebApp. **Base Update** preserves stored settings, except for the Waveshare ESP32-S3 Zero N4R2 lightgun coming from 7.0.0, whose flash partitions changed in 7.1.0 (use a clean install and note the settings first); **Clean Install** erases the whole flash, including all settings and calibration, then writes the same image. A clean installation is recommended when moving from 6.2.1: note the old settings first and recalibrate afterwards.
 
@@ -12,7 +12,7 @@ After installation open the **[Configuration WebApp](https://alessandro-satanass
 
 ## Italiano — Installazione
 
-Apri il **[Web Flasher](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=it)** con Chrome o Edge su computer. Scegli la versione, il dispositivo (**Lightgun / Dongle / Pedal**, più **Scope / Scope Dongle** nelle release che li includono) e la scheda esatta, inclusa la variante flash/PSRAM. Collega la porta USB dati del dispositivo stesso, autorizzala e segui la procedura.
+Apri il **[Web Flasher](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=it)** con Chrome o Edge su computer. Scegli la versione, il dispositivo (**Lightgun / Dongle / Pedal**, più **Scope / Scope Dongle** nelle release che li includono) e la scheda esatta, inclusa la variante flash/PSRAM. Collega la porta USB dati del dispositivo stesso, autorizzala e segui la procedura. Se sul computer è in esecuzione l'OpenFIRE Scope Daemon, scegli prima **Sospendi (rilascia le porte)** nel menu della sua icona.
 
 La lightgun ha **una sola immagine per scheda**, che supporta DFRobot/Wii e PAJ7025R2/R3. La telecamera si sceglie successivamente nella WebApp di configurazione. **Aggiornamento Base** conserva le impostazioni, tranne che per la lightgun Waveshare ESP32-S3 Zero N4R2 che arriva dalla 7.0.0, le cui partizioni della flash sono cambiate nella 7.1.0 (fai un'installazione pulita e annota prima le impostazioni); **Installazione Pulita** cancella l'intera flash, comprese tutte le impostazioni e calibrazioni, poi scrive la stessa immagine. Passando dalla 6.2.1 è consigliata l'installazione pulita: annota prima i valori precedenti e ricalibra dopo l'aggiornamento.
 
